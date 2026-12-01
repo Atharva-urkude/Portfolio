@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Atharva Urkude — UI/UX Designer Portfolio</title>
+  <meta
+    name="description"
+    content="Portfolio of Atharva Urkude — UI/UX Designer & Freelancer specializing in digital products, design systems, and brand experiences."
+  />
+  <link rel="icon" type="image/png" href="logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,125,900;0,100..125,700..900&family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Custom Liquid Glass Cursor (Desktop Fine Pointer) -->
+  <div class="custom-cursor" id="customCursor" aria-hidden="true">
+    <div class="cursor-dot" id="cursorDot"></div>
+    <div class="cursor-ring" id="cursorRing">
+      <span class="cursor-label" id="cursorLabel"></span>
+    </div>
+  </div>
+
+  <!-- Liquid Glass Volume & Beat Manager (Fixed Bottom-Right) -->
+  <div class="audio-dock" id="audioManager" aria-label="15-Second Ambient Beat & Volume Manager">
+    <div class="audio-vol-pill" id="audioVolPill" role="slider" tabindex="0" aria-label="Beat Volume" aria-valuemin="0" aria-valuemax="100" aria-valuenow="52">
+      <div class="audio-vol-fill" id="audioVolFill" style="width:52%"></div>
+      <div class="audio-vol-inner">
+        <button type="button" class="audio-mute-btn" id="audioMuteBtn" aria-label="Mute or unmute beat" title="Click to mute/unmute">
+          <svg class="audio-spk-on" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/>
+          </svg>
+          <svg class="audio-spk-off" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" hidden>
+            <path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"/>
+          </svg>
+        </button>
+        <span class="audio-vol-value" id="audioVolNum">52</span>
+      </div>
+    </div>
+
+    <button type="button" class="audio-orb-btn" id="audioPlayBtn" aria-label="Play or pause 15-second repeating synth beat" aria-pressed="false" title="Play 15s synth beat loop">
+      <svg class="audio-wave-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+        <path d="M12 18a6 6 0 1 0-6-6"/>
+        <path d="M12 14a2 2 0 1 0-2-2"/>
+        <circle cx="12" cy="12" r="1" fill="currentColor"/>
+        <path d="M8.5 19.5 12 15l3.5 4.5" stroke-width="1.6"/>
+      </svg>
+    </button>
+  </div>
+  <!-- Mobile Slide-Down Drawer (<= 809px) -->
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <div class="mobile-drawer-inner">
+      <a href="#about" class="mobile-nav-link" data-close-drawer>ABOUT</a>
+      <a href="#works" class="mobile-nav-link" data-close-drawer>WORKS</a>
+      <a href="#services" class="mobile-nav-link" data-close-drawer>SERVICES</a>
+      <a href="#skills" class="mobile-nav-link" data-close-drawer>SKILLS</a>
+      <a href="#experience" class="mobile-nav-link" data-close-drawer>EXPERIENCE</a>
+      <a href="#education" class="mobile-nav-link" data-close-drawer>EDUCATION</a>
+      <a href="#poem" class="mobile-nav-link" data-close-drawer>POETRY</a>
+      <a href="#contact" class="mobile-nav-link mobile-nav-cta glass-btn glass-btn--warm" data-close-drawer>
+        <span class="bracket-btn">
+          <span class="bracket-bar"></span>
+          <span>CONTACT ME</span>
+          <span class="bracket-bar"></span>
+        </span>
+      </a>
+      <button type="button" class="theme-glass-pill" id="mobileThemeToggleBtn" aria-label="Toggle light and dark theme" aria-pressed="false">
+        <span class="theme-orb">
+          <svg class="theme-icon-moon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg class="theme-icon-sun" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" hidden><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>
+        </span>
+        <span class="theme-pill-label" data-theme-label>Dark</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       SECTION 1: HERO (#hero)
+  ========================================================== -->
+  <section id="hero" class="hero-section">
+    <header class="site-header site-header--glass" id="siteHeader">
+      <a href="#hero" class="brand-mark" aria-label="Atharva Urkude Home">
+        <span id="brandMonogram">AU</span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Primary Navigation">
+        <a href="#about" class="nav-link roll-trigger">
+          <span class="roll-box"><span>ABOUT</span><span>ABOUT</span></span>
+        </a>
+        <a href="#works" class="nav-link roll-trigger">
+          <span class="roll-box"><span>WORKS</span><span>WORKS</span></span>
+        </a>
+        <a href="#services" class="nav-link roll-trigger">
+          <span class="roll-box"><span>SERVICES</span><span>SERVICES</span></span>
+        </a>
+        <a href="#skills" class="nav-link roll-trigger">
+          <span class="roll-box"><span>SKILLS</span><span>SKILLS</span></span>
+        </a>
+        <a href="#experience" class="nav-link roll-trigger">
+          <span class="roll-box"><span>EXPERIENCE</span><span>EXPERIENCE</span></span>
+        </a>
+        <a href="#education" class="nav-link roll-trigger">
+          <span class="roll-box"><span>EDUCATION</span><span>EDUCATION</span></span>
+        </a>
+        <a href="#poem" class="nav-link roll-trigger">
+          <span class="roll-box"><span>POETRY</span><span>POETRY</span></span>
+        </a>
+        <a href="#contact" class="nav-cta glass-btn glass-btn--warm bracket-btn roll-trigger">
+          <span class="bracket-bar"></span>
+          <span class="roll-box"><span>CONTACT ME</span><span>CONTACT ME</span></span>
+          <span class="bracket-bar"></span>
+        </a>
+        <button type="button" class="theme-glass-pill" id="themeToggleBtn" aria-label="Toggle light and dark theme" aria-pressed="false" title="Switch Dark / Light mode">
+          <span class="theme-orb">
+            <svg class="theme-icon-moon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            <svg class="theme-icon-sun" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" hidden><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>
+          </span>
+          <span class="theme-pill-label" data-theme-label>Dark</span>
+        </button>
+      </nav>
+
+      <button
+        type="button"
+        class="mobile-toggle"
+        id="mobileToggle"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+      >
+        <span class="ham-bar ham-bar--1"></span>
+        <span class="ham-bar ham-bar--2"></span>
+        <span class="ham-bar ham-bar--3"></span>
+      </button>
+    </header>
+
+    <div class="hero-sticky">
+      <div class="hero-media-stack" id="heroMediaStack" aria-hidden="true"></div>
+      <div class="hero-atmosphere" aria-hidden="true"></div>
+
+      <!-- Unified 2-Parallel / 3-Rail Grid -->
+      <div class="grid-rails grid-rails--3" aria-hidden="true">
+        <span class="grid-rail"></span>
+        <span class="grid-rail grid-rail--center"></span>
+        <span class="grid-rail"></span>
+      </div>
+
+      <div class="hero-lockup" id="heroLockup">
+        <div class="hero-name-stage" id="heroNameStage">
+          <h1 class="hero-name" id="heroName">ATHARVA URKUDE</h1>
+          <canvas class="hero-text-canvas" id="heroTextCanvas" aria-hidden="true"></canvas>
+        </div>
+        <p class="hero-role" id="heroRole">UI/UX DESIGNER · FREELANCER</p>
+      </div>
+
+      <a href="#about" class="hero-scroll-hint" id="heroScrollHint" aria-label="Scroll down to About section">
+        <span class="hero-scroll-mouse" aria-hidden="true">
+          <span class="hero-scroll-dot"></span>
+        </span>
+        <span class="hero-scroll-label">SCROLL TO EXPLORE</span>
+        <svg class="hero-scroll-arrow" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+          <path d="M6 2V10M6 10L2.5 6.5M6 10L9.5 6.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SECTION 2: ABOUT & STATS (#about — 2-PARALLEL GRID)
+  ========================================================== -->
+  <section id="about" class="about-section">
+    <div class="grid-rails grid-rails--3 grid-rails--light" aria-hidden="true">
+      <span class="grid-rail"></span>
+      <span class="grid-rail grid-rail--center"></span>
+      <span class="grid-rail"></span>
+    </div>
+
+    <div class="section-container about-inner">
+      <div class="two-parallel-grid about-parallel">
+        <div class="parallel-col-left">
+          <h3 class="scroll-fill-text preset-lead" id="aboutStatement" data-scroll-fill></h3>
+          <p class="about-freelance-note" id="aboutFreelanceNote"></p>
+          <a href="#contact" class="glass-btn glass-btn--aurora bracket-btn bracket-btn--dark roll-trigger about-discuss-btn">
+            <span class="bracket-bar"></span>
+            <span class="roll-box"><span>DISCUSS A FREELANCE PROJECT</span><span>DISCUSS A FREELANCE PROJECT</span></span>
+            <span class="bracket-bar"></span>
+          </a>
+        </div>
+
+        <div class="parallel-col-right about-right-stack">
+          <div class="about-portrait-card">
+            <div class="about-portrait-stage">
+              <img src="assets/atharva-cutout.png" alt="Atharva Urkude — UI/UX Designer Cutout Portrait" />
+            </div>
+            <div class="about-portrait-meta">
+              <span class="about-portrait-tag">ATHARVA URKUDE · UI/UX &amp; PRODUCT</span>
+              <span class="about-portrait-badge">AVAILABLE</span>
+            </div>
+          </div>
+          <div class="about-stats" id="aboutStats"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SECTION 3: WORKS (#works — DEDICATED HEADER, 2-PARALLEL ROWS,
+       NO OVERLAY ON TEXT/PROJECTS, SEE MORE + BACK UP CONTROL)
+  ========================================================== -->
+  <section id="works" class="works-section">
+    <canvas class="shader-canvas" id="worksShaderCanvas" aria-hidden="true"></canvas>
+
+    <div class="grid-rails grid-rails--3" aria-hidden="true">
+      <span class="grid-rail"></span>
+      <span class="grid-rail grid-rail--center"></span>
+      <span class="grid-rail"></span>
+    </div>
+
+    <div class="section-container works-inner">
+      <!-- Dedicated non-overlapping WORKS header stage ABOVE projects -->
+      <div class="works-header-stage" id="worksHeaderStage">
+        <div class="works-header-meta">
+          <span class="works-kicker">SELECTED WORKS &amp; CASE STUDIES</span>
+          <span class="works-sub-note">SCROLL-ALIGNED 2-PARALLEL SHOWCASE · CLICK ANY PROJECT FOR DETAILS</span>
+        </div>
+        <div class="display-letters display-letters--dark-bg" id="worksLetters" aria-label="Works">
+          <span>W</span><span>O</span><span>R</span><span>K</span><span>S</span>
+        </div>
+        <div class="dark-fade-mask" aria-hidden="true"></div>
+      </div>
+
+      <!-- Featured 01–04 2-Parallel Alternating Rows (Left / Right of Center Rail) -->
+      <div class="works-rows-list" id="worksFeaturedList"></div>
+
+      <!-- See More Projects Bar & Single-Line Expandable List (05–10) -->
+      <div class="works-more-bar" id="worksMoreBar">
+        <button type="button" class="glass-btn glass-btn--indigo bracket-btn bracket-btn--full roll-trigger works-toggle-btn" id="toggleMoreWorksBtn" aria-expanded="false">
+          <span class="bracket-bar"></span>
+          <span class="roll-box" id="toggleMoreRoll"><span>SEE MORE PROJECTS (06 MORE)</span><span>SEE MORE PROJECTS (06 MORE)</span></span>
+          <span class="bracket-bar"></span>
+        </button>
+      </div>
+
+      <div class="works-more-panel" id="worksMorePanel" hidden>
+        <div class="works-more-header">
+          <span class="works-kicker">MORE PROJECTS · SINGLE-LINE INDEX (05–10)</span>
+          <a href="#worksHeaderStage" class="glass-btn glass-btn--cyan bracket-btn roll-trigger works-up-btn">
+            <span class="bracket-bar"></span>
+            <span class="roll-box"><span>↑ SCROLL TO WORKS TOP</span><span>↑ SCROLL TO WORKS TOP</span></span>
+            <span class="bracket-bar"></span>
+          </a>
+        </div>
+        <div class="works-single-list" id="worksSingleList"></div>
+        <div class="works-bottom-nav">
+          <button type="button" class="glass-btn glass-btn--violet bracket-btn roll-trigger" id="collapseMoreWorksBtn">
+            <span class="bracket-bar"></span>
+            <span class="roll-box"><span>SHOW LESS</span><span>SHOW LESS</span></span>
+            <span class="bracket-bar"></span>
+          </button>
+          <a href="#worksHeaderStage" class="glass-btn glass-btn--cyan bracket-btn roll-trigger">
+            <span class="bracket-bar"></span>
+            <span class="roll-box"><span>↑ BACK UP TO TOP</span><span>↑ BACK UP TO TOP</span></span>
+            <span class="bracket-bar"></span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Working Interactive 5-Stage Design Process (2-Parallel Grid Aligned) -->
+      <div class="works-process" id="designProcess">
+        <div class="process-top">
+          <div>
+            <span class="works-kicker">WORKING PROCESS OF DESIGN · 01–05</span>
+            <h3 class="process-heading">FROM RESEARCH TO SHIPPED INTERFACE.</h3>
+          </div>
+          <button type="button" class="glass-btn glass-btn--emerald bracket-btn roll-trigger process-next-btn" id="processNextBtn">
+            <span class="bracket-bar"></span>
+            <span class="roll-box"><span>NEXT STAGE →</span><span>NEXT STAGE →</span></span>
+            <span class="bracket-bar"></span>
+          </button>
+        </div>
+
+        <div class="process-progress-track" aria-hidden="true">
+          <div class="process-progress-fill" id="processProgressFill"></div>
+        </div>
+
+        <div class="two-parallel-grid process-grid">
+          <div class="parallel-col-left">
+            <div class="process-steps-list" id="processStepsList" role="tablist" aria-label="Design process stages"></div>
+          </div>
+          <div class="parallel-col-right">
+            <div class="process-stage-panel" id="processStagePanel" role="tabpanel"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Clean bottom boundary line ending the Works section -->
+    <div class="works-end-rule" aria-hidden="true"></div>
+  </section>
+
+  <!-- =========================================================
+       SECTION 4: SERVICES & SKILLS (#services & #skills — WHITE)
+  ========================================================== -->
+  <section id="services" class="services-section">
+    <div class="grid-rails grid-rails--3 grid-rails--light" aria-hidden="true">
+      <span class="grid-rail"></span>
+      <span class="grid-rail grid-rail--center"></span>
+      <span class="grid-rail"></span>
+    </div>
+
+    <div class="section-container">
+      <div class="services-title-stage">
+        <div class="display-letters display-letters--light-bg" id="servicesLetters" aria-label="Services">
+          <span>S</span><span>E</span><span>R</span><span>V</span><span>I</span><span>C</span><span>E</span><span>S</span>
+        </div>
+        <div class="light-fade-mask" aria-hidden="true"></div>
+      </div>
+
+      <div class="services-stack" id="servicesStack"></div>
+
+      <!-- Skills Matrix (2-Parallel Grid: Design Left | Coding Familiarity Right) -->
+      <div class="skills-band" id="skills">
+        <div class="skills-header-row">
+          <span class="skills-kicker">SKILLS &amp; TOOLKIT</span>
+          <span class="skills-note">DESIGN-FIRST SPECIALIST · PRACTICAL CODING FAMILIARITY</span>
+        </div>
+
+        <div class="two-parallel-grid skills-parallel">
+          <div class="parallel-col-left">
+            <h4 class="skills-col-title">01. DESIGN (CORE STRENGTH)</h4>
+            <ul class="skills-list" id="skillsDesignList"></ul>
+          </div>
+          <div class="parallel-col-right">
+            <h4 class="skills-col-title">02. DEVELOPMENT (WORKING BASICS)</h4>
+            <ul class="skills-list" id="skillsCodeList"></ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SECTION 5: EXPERIENCE & FREELANCE (#experience — BLACK)
+  ========================================================== -->
+  <section id="experience" class="experience-section">
+    <canvas class="shader-canvas" id="experienceShaderCanvas" aria-hidden="true"></canvas>
+
+    <div class="grid-rails grid-rails--3" aria-hidden="true">
+      <span class="grid-rail"></span>
+      <span class="grid-rail grid-rail--center"></span>
+      <span class="grid-rail"></span>
+    </div>
+
+    <div class="section-container experience-inner">
+      <div class="experience-title-stage">
+        <div class="display-letters display-letters--dark-bg" id="experienceLetters" aria-label="Experience">
+          <span>E</span><span>X</span><span>P</span><span>E</span><span>R</span><span>I</span><span>E</span><span>N</span><span>C</span><span>E</span>
+        </div>
+        <div class="dark-fade-mask" aria-hidden="true"></div>
+      </div>
+
+      <div class="experience-rows" id="experienceList"></div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SECTION 6: EDUCATION (#education — WHITE 2-PARALLEL ZIGZAG)
+  ========================================================== -->
+  <section id="education" class="education-section">
+    <div class="grid-rails grid-rails--3 grid-rails--light" aria-hidden="true">
+      <span class="grid-rail"></span>
+      <span class="grid-rail grid-rail--center"></span>
+      <span class="grid-rail"></span>
+    </div>
+
+    <div class="section-container education-inner">
+      <div class="education-title-stage">
+        <div class="display-letters display-letters--light-bg" id="educationLetters" aria-label="Education">
+          <span>E</span><span>D</span><span>U</span><span>C</span><span>A</span><span>T</span><span>I</span><span>O</span><span>N</span>
+        </div>
+        <div class="light-fade-mask" aria-hidden="true"></div>
+      </div>
+
+      <div class="education-list" id="educationList"></div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SECTION 7: POETRY (#poem — WHITE 2-PARALLEL GRID)
+  ========================================================== -->
+  <section id="poem" class="poem-section">
+    <div class="grid-rails grid-rails--3 grid-rails--light" aria-hidden="true">
+      <span class="grid-rail"></span>
+      <span class="grid-rail grid-rail--center"></span>
+      <span class="grid-rail"></span>
+    </div>
+
+    <div class="section-container poem-inner">
+      <div class="poem-title-stage">
+        <div class="display-letters display-letters--light-bg" id="poemLetters" aria-label="Poetry">
+          <span>P</span><span>O</span><span>E</span><span>T</span><span>R</span><span>Y</span>
+        </div>
+        <div class="light-fade-mask" aria-hidden="true"></div>
+      </div>
+
+      <div class="two-parallel-grid poem-grid">
+        <div class="parallel-col-left">
+          <div class="poem-left">
+            <div class="poem-visual-card" id="poemVisualCard">
+              <img src="assets/atharva-poetic.jpg" alt="Atharva Urkude editorial profile portrait" />
+              <span class="poem-card-caption" id="poemCardTitle">QUIET CRAFT</span>
+            </div>
+
+            <div class="poem-controls">
+              <button type="button" class="glass-btn glass-btn--rose bracket-btn bracket-btn--dark bracket-btn--full roll-trigger" id="nextPoemBtn">
+                <span class="bracket-bar"></span>
+                <span class="roll-box"><span>NEXT POEM</span><span>NEXT POEM</span></span>
+                <span class="bracket-bar"></span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="parallel-col-right">
+          <div class="poem-right">
+            <div class="poem-meta-row">
+              <span class="poem-eyebrow" id="poemEyebrow">VERSE · 01</span>
+              <span class="poem-counter" id="poemCounter">01 / 03</span>
+            </div>
+
+            <h3 class="poem-title" id="poemTitle">Between the Grid and the Breath</h3>
+            <div class="poem-stanzas" id="poemStanzas"></div>
+
+            <div class="poem-author">
+              <h5 class="poem-author-name" id="poemAuthorName">Atharva Urkude</h5>
+              <p class="poem-author-role">UI/UX DESIGNER · WRITER</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SECTION 8: CONTACT & FOOTER (#contact — BLACK)
+  ========================================================== -->
+  <footer id="contact" class="contact-section">
+    <div class="contact-shader-mask" aria-hidden="true">
+      <canvas class="shader-canvas" id="contactShaderCanvas"></canvas>
+    </div>
+
+    <div class="grid-rails grid-rails--3" aria-hidden="true">
+      <span class="grid-rail"></span>
+      <span class="grid-rail grid-rail--center"></span>
+      <span class="grid-rail"></span>
+    </div>
+
+    <div class="section-container contact-inner">
+      <div class="two-parallel-grid contact-top-row">
+        <div class="parallel-col-left">
+          <span class="meta-label" id="contactPhoneLabel">Freelance &amp; Availability</span>
+          <span class="meta-value" id="contactPhoneValue">AVAILABLE FOR PROJECTS — LET'S DISCUSS</span>
+        </div>
+        <div class="parallel-col-right contact-meta-block--right">
+          <span class="meta-label">Email</span>
+          <a href="mailto:atharvaurkude445@gmail.com" class="meta-value meta-link" id="contactEmailLink">
+            ATHARVAURKUDE445@GMAIL.COM
+          </a>
+        </div>
+      </div>
+
+      <div class="contact-title-stage">
+        <div class="display-letters display-letters--dark-bg" id="contactLetters" aria-label="Contact">
+          <span>C</span><span>O</span><span>N</span><span>T</span><span>A</span><span>C</span><span>T</span>
+        </div>
+        <div class="dark-fade-mask" aria-hidden="true"></div>
+      </div>
+
+      <form class="contact-form" id="contactForm" novalidate>
+        <div class="two-parallel-grid form-row-2col">
+          <label class="form-field parallel-col-left">
+            <span class="form-label">NAME*</span>
+            <input type="text" name="name" placeholder="Enter your name" required autocomplete="name" />
+          </label>
+          <label class="form-field parallel-col-right">
+            <span class="form-label">EMAIL*</span>
+            <input type="email" name="email" placeholder="Enter your email" required autocomplete="email" />
+          </label>
+        </div>
+
+        <label class="form-field form-field--full">
+          <span class="form-label">MESSAGE (DISCUSS YOUR PROJECT)</span>
+          <textarea name="message" rows="4" placeholder="Tell me about your project or design idea..." required></textarea>
+        </label>
+
+        <button type="submit" class="submit-btn glass-btn glass-btn--emerald bracket-btn bracket-btn--full roll-trigger" id="submitBtn">
+          <span class="bracket-bar"></span>
+          <span class="roll-box" id="submitRollBox">
+            <span>SUBMIT</span>
+            <span>SUBMIT</span>
+          </span>
+          <span class="bracket-bar"></span>
+        </button>
+
+        <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+      </form>
+
+      <div class="footer-bottom">
+        <div class="footer-col-left">
+          <span class="footer-copy" id="footerCopy">ATHARVA URKUDE © 2026</span>
+        </div>
+
+        <div class="footer-col-meta">
+          <div class="footer-meta-item">
+            <span class="meta-label">Crafted by</span>
+            <span class="meta-value" id="footerAuthor">ATHARVA URKUDE</span>
+          </div>
+          <div class="footer-meta-item">
+            <span class="meta-label">Navigation</span>
+            <a href="#hero" class="meta-value meta-link">BACK TO TOP ↑</a>
+          </div>
+        </div>
+
+        <div class="footer-socials" id="footerSocials" aria-label="Social Links"></div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       50/50 SPLIT-SCREEN PROJECT DETAIL MODAL
+  ========================================================== -->
+  <div class="project-modal" id="projectModal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="modalTitle">
+    <div class="project-modal-backdrop" id="modalBackdrop"></div>
+    <div class="project-modal-shell">
+      <div class="modal-left">
+        <div class="modal-left-top">
+          <div class="modal-meta-pair">
+            <span class="meta-label">Client</span>
+            <span class="meta-value" id="modalClient">CLIENT</span>
+          </div>
+          <h2 class="modal-title" id="modalTitle">Project Title</h2>
+          <p class="modal-summary" id="modalSummary"></p>
+          <p class="modal-overview" id="modalOverview"></p>
+
+          <div class="modal-metrics" id="modalMetrics"></div>
+        </div>
+
+        <div class="modal-left-bottom">
+          <div class="modal-meta-grid">
+            <div class="modal-meta-pair">
+              <span class="meta-label">Year &amp; Status</span>
+              <span class="meta-value" id="modalYear">2026</span>
+            </div>
+            <div class="modal-meta-pair">
+              <span class="meta-label">Role</span>
+              <span class="meta-value" id="modalRole">UI/UX DESIGN</span>
+            </div>
+          </div>
+
+          <div class="modal-actions-stack">
+            <a href="#" target="_blank" rel="noopener noreferrer" class="bracket-btn bracket-btn--full roll-trigger modal-figma-link" id="modalFigmaBtn" hidden>
+              <span class="bracket-bar"></span>
+              <span class="roll-box"><span>OPEN FIGMA FILE ↗</span><span>OPEN FIGMA FILE ↗</span></span>
+              <span class="bracket-bar"></span>
+            </a>
+
+            <button type="button" class="bracket-btn bracket-btn--full roll-trigger modal-cta" id="modalContactBtn">
+              <span class="bracket-bar"></span>
+              <span class="roll-box"><span>GET IN TOUCH</span><span>GET IN TOUCH</span></span>
+              <span class="bracket-bar"></span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-right" id="modalRight">
+        <button type="button" class="modal-close" id="modalClose" aria-label="Close project details">
+          <span></span>
+          <span></span>
+        </button>
+        <div class="modal-gallery" id="modalGallery"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="portfolio-data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

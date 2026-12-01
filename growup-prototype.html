@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Growup — Fintech Goal Allocation Prototype</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --lime: #8be056;
+      --emerald: #0a7a4f;
+      --dark-panel: #0b1410;
+      --dark-card: #13221b;
+      --mint-btn: #a6ea78;
+      --mint-soft: rgba(166, 234, 120, 0.14);
+      --border-soft: rgba(166, 234, 120, 0.24);
+      --text-dark: #07120c;
+      --text-light: #f3fbf6;
+      --text-muted: rgba(243, 251, 246, 0.65);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #060907;
+      color: var(--text-light);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+
+    .device-shell {
+      position: relative;
+      width: 100%;
+      max-width: 960px;
+      border-radius: 26px;
+      padding: 28px 30px 24px;
+      background: linear-gradient(155deg, #8ee258 0%, #249b5b 48%, #076342 100%);
+      color: var(--text-dark);
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.55);
+      overflow: hidden;
+    }
+
+    /* Subtle notched top/bottom accents matching Growup PDF */
+    .device-shell::before,
+    .device-shell::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 42%;
+      height: 12px;
+      background: #060907;
+      z-index: 2;
+    }
+    .device-shell::before { top: 0; border-radius: 0 0 14px 14px; }
+    .device-shell::after { bottom: 0; border-radius: 14px 14px 0 0; }
+
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .brand-col {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .brand-name {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #07120c;
+    }
+
+    .back-link {
+      background: none;
+      border: none;
+      font: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      color: rgba(7, 18, 12, 0.8);
+      cursor: pointer;
+      padding: 0;
+      text-align: left;
+    }
+    .back-link:hover { text-decoration: underline; }
+
+    .stepper {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .step-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: rgba(7, 18, 12, 0.55);
+      transition: color 0.25s ease;
+    }
+
+    .step-item.is-active {
+      color: #07120c;
+    }
+
+    .step-item.is-done {
+      color: #053922;
+    }
+
+    .hero-row {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 22px;
+      flex-wrap: wrap;
+    }
+
+    .hero-title {
+      font-size: clamp(26px, 3.8vw, 38px);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.08;
+      color: #07120c;
+    }
+
+    .hero-sub {
+      margin-top: 6px;
+      font-size: 13px;
+      font-weight: 500;
+      color: rgba(7, 18, 12, 0.78);
+    }
+
+    .hero-tag {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(7, 18, 12, 0.75);
+    }
+
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1.12fr 0.88fr;
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .panel-dark {
+      background: var(--dark-panel);
+      color: var(--text-light);
+      border-radius: 16px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.25);
+    }
+
+    .panel-heading {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .panel-sub {
+      margin-top: 4px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .field-card {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .field-card--focus:focus-within {
+      border-color: var(--mint-btn);
+      background: rgba(166, 234, 120, 0.06);
+    }
+
+    .field-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: #ffffff;
+    }
+
+    .field-meta {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .amount-input-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: 1;
+    }
+
+    .amount-currency {
+      font-size: 22px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .amount-input {
+      width: 100%;
+      background: none;
+      border: none;
+      outline: none;
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .usd-pill {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--mint-btn);
+    }
+
+    .preset-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 4px;
+    }
+
+    .preset-btn {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: var(--text-light);
+      font: inherit;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .preset-btn:hover,
+    .preset-btn.is-active {
+      background: var(--mint-btn);
+      color: #07120c;
+      border-color: var(--mint-btn);
+    }
+
+    .goal-select-btn {
+      background: rgba(166, 234, 120, 0.12);
+      border: 1px solid rgba(166, 234, 120, 0.35);
+      color: var(--mint-btn);
+      font: inherit;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .goal-select-btn:hover {
+      background: var(--mint-btn);
+      color: #07120c;
+    }
+
+    .primary-cta {
+      width: 100%;
+      border: none;
+      border-radius: 10px;
+      background: var(--mint-btn);
+      color: #07120c;
+      font: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 13px 18px;
+      cursor: pointer;
+      transition: transform 0.2s ease, filter 0.2s ease;
+    }
+
+    .primary-cta:hover {
+      filter: brightness(1.06);
+      transform: translateY(-1px);
+    }
+
+    .primary-cta:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .secondary-cta {
+      width: 100%;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 10px;
+      background: transparent;
+      color: #ffffff;
+      font: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 11px 16px;
+      cursor: pointer;
+    }
+
+    .cta-note {
+      text-align: center;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    /* Right column: Visa Card + Balance Summary */
+    .right-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .visa-row {
+      display: flex;
+      align-items: stretch;
+      gap: 10px;
+    }
+
+    .visa-card {
+      flex: 1;
+      position: relative;
+      border-radius: 16px;
+      padding: 16px 18px;
+      background: radial-gradient(circle at 68% 46%, rgba(166, 234, 120, 0.26), transparent 52%),
+                  linear-gradient(135deg, #0b130f 0%, #16241d 100%);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 158px;
+      overflow: hidden;
+    }
+
+    .visa-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .visa-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .add-money-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(166, 234, 120, 0.16);
+      border: 1px solid rgba(166, 234, 120, 0.45);
+      color: #ffffff;
+      border-radius: 999px;
+      padding: 5px 10px;
+      font: inherit;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+    .add-money-btn:hover { background: var(--mint-btn); color: #07120c; }
+
+    .visa-bal-lbl { font-size: 10px; color: var(--text-muted); }
+    .visa-bal-val { font-size: 17px; font-weight: 700; font-variant-numeric: tabular-nums; margin-top: 2px; }
+    .visa-digits { font-size: 10px; color: rgba(255,255,255,0.5); letter-spacing: 0.08em; margin-top: 2px; }
+
+    .visa-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+    .visa-vertical-pill {
+      width: 46px;
+      border-radius: 14px;
+      background: linear-gradient(180deg, #9cf067 0%, #1d8a55 100%);
+      color: #07120c;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 6px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+    }
+
+    .visa-text-rot {
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+    }
+
+    .summary-card {
+      flex: 1;
+      background: linear-gradient(145deg, #0b4a31 0%, #093523 100%);
+      color: #ffffff;
+      border-radius: 16px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .summary-title { font-size: 15px; font-weight: 700; }
+
+    .summary-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      font-size: 12px;
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: rgba(255, 255, 255, 0.86);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .avail-lbl { font-size: 11px; color: rgba(255, 255, 255, 0.72); }
+    .avail-val { font-size: 28px; font-weight: 700; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; margin-top: 2px; }
+
+    .footer-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      font-weight: 600;
+      color: rgba(7, 18, 12, 0.8);
+      margin-top: 16px;
+      padding-bottom: 6px;
+    }
+
+    /* Step views */
+    .step-view { display: none; flex-direction: column; gap: 14px; height: 100%; justify-content: space-between; }
+    .step-view.is-visible { display: flex; animation: fadeUp 0.3s ease; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .review-list {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 12px;
+    }
+
+    .review-item {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .review-item span:first-child { color: var(--text-muted); }
+    .review-item strong { color: #ffffff; font-weight: 600; }
+
+    .done-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--mint-btn);
+      color: #07120c;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      font-weight: 800;
+    }
+
+    .error-msg {
+      font-size: 11px;
+      color: #fca5a5;
+      min-height: 15px;
+    }
+
+    @media (max-width: 760px) {
+      .device-shell { padding: 22px 16px 20px; border-radius: 18px; }
+      .main-grid { grid-template-columns: 1fr; }
+      .stepper { gap: 10px; font-size: 11px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="device-shell">
+    <div class="top-bar">
+      <div class="brand-col">
+        <span class="brand-name">Growup</span>
+        <button type="button" class="back-link" id="backOverviewBtn">← Back to overview</button>
+      </div>
+      <div class="stepper" id="stepper">
+        <span class="step-item is-active" data-step="1">01 Allocation details</span>
+        <span class="step-item" data-step="2">02 Review</span>
+        <span class="step-item" data-step="3">03 Done</span>
+      </div>
+    </div>
+
+    <div class="hero-row">
+      <div>
+        <h1 class="hero-title">Make room for your goals.</h1>
+        <p class="hero-sub">Move money from your balance into what matters to you.</p>
+      </div>
+      <span class="hero-tag">ALLOCATE FUNDS</span>
+    </div>
+
+    <div class="main-grid">
+      <!-- LEFT INTERACTIVE FORM PANEL -->
+      <section class="panel-dark">
+        <!-- STEP 1 -->
+        <div class="step-view is-visible" id="step1View">
+          <div>
+            <h2 class="panel-heading">Set your allocation</h2>
+            <p class="panel-sub">Choose an amount and a place for it to grow.</p>
+          </div>
+
+          <div class="field-group">
+            <span class="field-label">From</span>
+            <div class="field-card">
+              <div>
+                <div class="field-title">Growup balance</div>
+                <div class="field-meta">Visa ending in 1800</div>
+              </div>
+              <div class="field-title" id="fromAvailable">$32,000.00 available</div>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <span class="field-label">Amount to allocate</span>
+            <div class="field-card field-card--focus">
+              <div class="amount-input-wrap">
+                <span class="amount-currency">$</span>
+                <input
+                  type="number"
+                  min="1"
+                  step="50"
+                  value="2000"
+                  class="amount-input"
+                  id="amountInput"
+                  aria-label="Amount to allocate in USD"
+                />
+              </div>
+              <span class="usd-pill">USD</span>
+            </div>
+            <div class="preset-row" id="presetRow">
+              <button type="button" class="preset-btn" data-amt="500">$500</button>
+              <button type="button" class="preset-btn is-active" data-amt="2000">$2,000</button>
+              <button type="button" class="preset-btn" data-amt="5000">$5,000</button>
+              <button type="button" class="preset-btn" data-amt="10000">$10,000</button>
+            </div>
+            <div class="error-msg" id="amountError"></div>
+          </div>
+
+          <div class="field-group">
+            <span class="field-label">To your goal</span>
+            <div class="field-card">
+              <div>
+                <div class="field-title" id="goalTitle">Emergency fund</div>
+                <div class="field-meta" id="goalDesc">Your safety net for the unexpected</div>
+              </div>
+              <button type="button" class="goal-select-btn" id="cycleGoalBtn">Change</button>
+            </div>
+          </div>
+
+          <div>
+            <button type="button" class="primary-cta" id="toReviewBtn">Review allocation</button>
+            <p class="cta-note" style="margin-top:8px;">Nothing moves until you confirm on the next step.</p>
+          </div>
+        </div>
+
+        <!-- STEP 2 -->
+        <div class="step-view" id="step2View">
+          <div>
+            <h2 class="panel-heading">Review allocation</h2>
+            <p class="panel-sub">Confirm the transfer details below before moving funds.</p>
+          </div>
+
+          <div class="review-list">
+            <div class="review-item"><span>Source account</span><strong>Growup balance (•••• 1800)</strong></div>
+            <div class="review-item"><span>Destination goal</span><strong id="revGoal">Emergency fund</strong></div>
+            <div class="review-item"><span>Allocation amount</span><strong id="revAmount">$2,000.00</strong></div>
+            <div class="review-item"><span>Transfer fee</span><strong>$0.00 (Instant)</strong></div>
+            <div class="review-item"><span>Remaining balance</span><strong id="revAfter">$30,000.00</strong></div>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:10px;">
+            <button type="button" class="primary-cta" id="confirmAllocBtn">Confirm allocation</button>
+            <button type="button" class="secondary-cta" id="backToStep1Btn">← Edit amount or goal</button>
+          </div>
+        </div>
+
+        <!-- STEP 3 -->
+        <div class="step-view" id="step3View">
+          <div style="display:flex;flex-direction:column;gap:12px;">
+            <div class="done-badge">✓</div>
+            <div>
+              <h2 class="panel-heading" id="doneHeadline">$2,000.00 allocated!</h2>
+              <p class="panel-sub" id="doneSub">Moved safely into your Emergency fund goal.</p>
+            </div>
+          </div>
+
+          <div class="review-list">
+            <div class="review-item"><span>Reference ID</span><strong id="refId">GRP-849201</strong></div>
+            <div class="review-item"><span>Updated balance</span><strong id="doneBalance">$30,000.00</strong></div>
+            <div class="review-item"><span>Goal vault total</span><strong id="doneGoalTotal">$2,000.00</strong></div>
+          </div>
+
+          <button type="button" class="primary-cta" id="allocateAgainBtn">Make another allocation</button>
+        </div>
+      </section>
+
+      <!-- RIGHT VISA CARD & LIVE BALANCE -->
+      <aside class="right-stack">
+        <div class="visa-row">
+          <div class="visa-card">
+            <div class="visa-top">
+              <span class="visa-brand">🌱 Growup</span>
+              <button type="button" class="add-money-btn" id="addMoneyBtn">+ Add $1,000</button>
+            </div>
+
+            <div>
+              <div class="visa-bal-lbl">Balance</div>
+              <div class="visa-bal-val" id="cardBalance">$32,000.00</div>
+              <div class="visa-digits">•••• •••• 1400 1800</div>
+            </div>
+
+            <div class="visa-bottom">
+              <span>Atharva Urkude</span>
+              <span>10/30</span>
+            </div>
+          </div>
+
+          <div class="visa-vertical-pill">
+            <span>•••</span>
+            <span class="visa-text-rot">VISA</span>
+          </div>
+        </div>
+
+        <div class="summary-card">
+          <div class="summary-title">Your balance, after allocation</div>
+          <div class="summary-rows">
+            <div class="summary-row">
+              <span>Current balance</span>
+              <strong id="sumCurrent">$32,000.00</strong>
+            </div>
+            <div class="summary-row">
+              <span id="sumGoalLabel">To Emergency fund</span>
+              <strong id="sumAlloc">- $2,000.00</strong>
+            </div>
+          </div>
+
+          <div>
+            <div class="avail-lbl">Available balance</div>
+            <div class="avail-val" id="sumAfter">$30,000.00</div>
+            <p class="panel-sub" style="margin-top:6px;">Your money stays in your Growup account.</p>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <div class="footer-strip">
+      <span>Growup</span>
+      <span>A little planning. A lot more peace of mind.</span>
+      <span>Interactive Prototype</span>
+    </div>
+  </main>
+
+  <script>
+    (() => {
+      const goals = [
+        { name: "Emergency fund", desc: "Your safety net for the unexpected", saved: 0 },
+        { name: "Design studio fund", desc: "Hardware, monitors & Figma Pro", saved: 0 },
+        { name: "Travel reserve", desc: "Upcoming design conference trip", saved: 0 }
+      ];
+
+      let balance = 32000;
+      let goalIdx = 0;
+      let currentStep = 1;
+
+      const fmt = (n) => "$" + Number(n).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+      const amountInput = document.getElementById("amountInput");
+      const amountError = document.getElementById("amountError");
+      const toReviewBtn = document.getElementById("toReviewBtn");
+
+      function getAmt() {
+        const val = parseFloat(amountInput.value);
+        return Number.isFinite(val) && val > 0 ? val : 0;
+      }
+
+      function syncUI() {
+        const amt = getAmt();
+        const goal = goals[goalIdx];
+        const valid = amt > 0 && amt <= balance;
+        const after = Math.max(0, balance - (valid ? amt : 0));
+
+        document.getElementById("fromAvailable").textContent = `${fmt(balance)} available`;
+        document.getElementById("cardBalance").textContent = fmt(balance);
+        document.getElementById("sumCurrent").textContent = fmt(balance);
+        document.getElementById("goalTitle").textContent = goal.name;
+        document.getElementById("goalDesc").textContent = goal.desc;
+        document.getElementById("sumGoalLabel").textContent = `To ${goal.name}`;
+        document.getElementById("sumAlloc").textContent = `- ${fmt(amt)}`;
+        document.getElementById("sumAfter").textContent = fmt(after);
+
+        if (amt > balance) {
+          amountError.textContent = "Amount exceeds your available Growup balance.";
+        } else if (amt <= 0) {
+          amountError.textContent = "Enter an allocation amount greater than $0.";
+        } else {
+          amountError.textContent = "";
+        }
+        toReviewBtn.disabled = !valid;
+
+        document.querySelectorAll(".preset-btn").forEach((b) => {
+          b.classList.toggle("is-active", parseFloat(b.dataset.amt) === amt);
+        });
+      }
+
+      function setStep(step) {
+        currentStep = step;
+        [1, 2, 3].forEach((n) => {
+          document.getElementById(`step${n}View`).classList.toggle("is-visible", n === step);
+          const pill = document.querySelector(`.step-item[data-step="${n}"]`);
+          pill.classList.toggle("is-active", n === step);
+          pill.classList.toggle("is-done", n < step);
+        });
+      }
+
+      amountInput.addEventListener("input", syncUI);
+
+      document.getElementById("presetRow").addEventListener("click", (e) => {
+        const btn = e.target.closest(".preset-btn");
+        if (!btn) return;
+        amountInput.value = btn.dataset.amt;
+        syncUI();
+      });
+
+      document.getElementById("cycleGoalBtn").addEventListener("click", () => {
+        goalIdx = (goalIdx + 1) % goals.length;
+        syncUI();
+      });
+
+      document.getElementById("addMoneyBtn").addEventListener("click", () => {
+        balance += 1000;
+        syncUI();
+      });
+
+      toReviewBtn.addEventListener("click", () => {
+        const amt = getAmt();
+        if (amt <= 0 || amt > balance) return;
+        const goal = goals[goalIdx];
+        document.getElementById("revGoal").textContent = goal.name;
+        document.getElementById("revAmount").textContent = fmt(amt);
+        document.getElementById("revAfter").textContent = fmt(balance - amt);
+        setStep(2);
+      });
+
+      document.getElementById("backToStep1Btn").addEventListener("click", () => setStep(1));
+      document.getElementById("backOverviewBtn").addEventListener("click", () => setStep(1));
+
+      document.getElementById("confirmAllocBtn").addEventListener("click", () => {
+        const amt = getAmt();
+        if (amt <= 0 || amt > balance) return;
+        balance -= amt;
+        goals[goalIdx].saved += amt;
+        document.getElementById("doneHeadline").textContent = `${fmt(amt)} allocated!`;
+        document.getElementById("doneSub").textContent = `Moved safely into your ${goals[goalIdx].name} goal.`;
+        document.getElementById("refId").textContent = `GRP-${Math.floor(100000 + Math.random() * 899999)}`;
+        document.getElementById("doneBalance").textContent = fmt(balance);
+        document.getElementById("doneGoalTotal").textContent = fmt(goals[goalIdx].saved);
+        syncUI();
+        setStep(3);
+      });
+
+      document.getElementById("allocateAgainBtn").addEventListener("click", () => {
+        amountInput.value = Math.min(2000, Math.max(100, balance));
+        syncUI();
+        setStep(1);
+      });
+
+      syncUI();
+    })();
+  </script>
+</body>
+</html>
