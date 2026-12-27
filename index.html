@@ -264,5 +264,21 @@ lucide-react/dist/esm/lucide-react.js:
 */
 </script>
   <script>(function(){var prefersReduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;function easeOutCubic(t){return 1-Math.pow(1-t,3);}function smoothScrollTo(target,duration){if(prefersReduced){window.scrollTo({top:target,behavior:'auto'});return;}var start=window.pageYOffset||document.documentElement.scrollTop;var startTime=performance.now();duration=duration||600;function step(now){var elapsed=now-startTime;var progress=Math.min(elapsed/duration,1);var eased=easeOutCubic(progress);window.scrollTo(0,start+(target-start)*eased);if(progress<1){requestAnimationFrame(step);}}requestAnimationFrame(step);}document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;var href=a.getAttribute('href');if(!href||href==='#')return;var id=href.slice(1);var el=document.getElementById(id);if(!el)return;e.preventDefault();var headerOffset=80;var target=el.getBoundingClientRect().top+(window.pageYOffset||document.documentElement.scrollTop)-headerOffset;try{history.pushState(null,'',href);}catch(err){}smoothScrollTo(target,600);});})();</script>
+<style>
+.pt-sound-wrap{position:fixed;left:50%;bottom:34px;transform:translateX(-50%);z-index:210;display:inline-flex;align-items:center;font-family:var(--font-mono);opacity:1;transition:opacity .28s var(--ease-porteix),transform .28s var(--ease-porteix);pointer-events:auto}
+.pt-sound-btn{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:var(--radius-pill);border:1px solid var(--pt-border-sub);background:var(--pt-circle-bg);color:var(--pt-ink);font-size:11px;font-weight:700;letter-spacing:.08em;cursor:pointer;transition:all .2s var(--ease-porteix);white-space:nowrap}
+.pt-sound-btn:hover{border-color:var(--pt-crimson);box-shadow:0 6px 16px -6px var(--pt-crimson-glow)}
+.pt-sound-btn.is-off{opacity:.65;border-color:var(--pt-border-sub)}
+.pt-sound-dot{width:8px;height:8px;border-radius:999px;background:var(--pt-status-green);box-shadow:0 0 10px var(--pt-status-green);transition:background .2s ease,box-shadow .2s ease,transform .2s ease}
+.pt-sound-btn.is-off .pt-sound-dot{background:var(--pt-ink-muted);box-shadow:none;transform:scale(.85)}
+.pt-sound-wrap.is-hidden{opacity:0;pointer-events:none;transform:translateX(-50%) translateY(10px)}
+</style>
+<div class="pt-sound-wrap" id="ptSoundWrap">
+  <button class="pt-sound-btn" id="ptSoundToggle" aria-pressed="true" title="Toggle loading sound">
+    <span class="pt-sound-dot" aria-hidden="true"></span>
+    <span class="pt-sound-text" id="ptSoundText">Sound On</span>
+  </button>
+</div>
+<script>(function(){var KEY='pt:loader:sound';var btn=document.getElementById('ptSoundToggle');var txt=document.getElementById('ptSoundText');var wrap=document.getElementById('ptSoundWrap');var soundOn=localStorage.getItem(KEY)!=='false';function updateUI(){btn.setAttribute('aria-pressed',String(soundOn));btn.classList.toggle('is-off',!soundOn);txt.textContent=soundOn?'Sound On':'Sound Off';}btn.addEventListener('click',function(){soundOn=!soundOn;localStorage.setItem(KEY,String(soundOn));updateUI();});updateUI();document.addEventListener('click',function(e){var enter=e.target.closest&&e.target.closest('.pt-loader-enter');if(!enter)return;if(soundOn){try{var AC=window.AudioContext||window.webkitAudioContext;if(AC){var ctx=new AC(),t=ctx.currentTime,osc=ctx.createOscillator(),g=ctx.createGain();osc.type='sine';osc.frequency.setValueAtTime(620,t);osc.frequency.exponentialRampToValueAtTime(940,t+0.12);g.gain.setValueAtTime(0.09,t);g.gain.exponentialRampToValueAtTime(0.001,t+0.25);osc.connect(g);g.connect(ctx.destination);osc.start(t);osc.stop(t+0.25);}}catch(err){}}wrap.classList.add('is-hidden');});})();</script>
 </body>
 </html>
