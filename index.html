@@ -265,30 +265,23 @@ lucide-react/dist/esm/lucide-react.js:
 </script>
   <script>(function(){var prefersReduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;function easeOutCubic(t){return 1-Math.pow(1-t,3);}function smoothScrollTo(target,duration){if(prefersReduced){window.scrollTo({top:target,behavior:'auto'});return;}var start=window.pageYOffset||document.documentElement.scrollTop;var startTime=performance.now();duration=duration||600;function step(now){var elapsed=now-startTime;var progress=Math.min(elapsed/duration,1);var eased=easeOutCubic(progress);window.scrollTo(0,start+(target-start)*eased);if(progress<1){requestAnimationFrame(step);}}requestAnimationFrame(step);}document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;var href=a.getAttribute('href');if(!href||href==='#')return;var id=href.slice(1);var el=document.getElementById(id);if(!el)return;e.preventDefault();var headerOffset=80;var target=el.getBoundingClientRect().top+(window.pageYOffset||document.documentElement.scrollTop)-headerOffset;try{history.pushState(null,'',href);}catch(err){}smoothScrollTo(target,600);});})();</script>
 <style>
-/* Hide the React-generated Enter button; we replace it with two explicit options */
+/* Hide the React-generated Enter button; we replace it with two explicit options below the loader */
 .pt-loader-enter{display:none!important}
 
-.pt-sound-choice-wrap{position:fixed;inset:0;z-index:230;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;pointer-events:auto}
-.pt-sound-choice-wrap .pt-backdrop{position:absolute;inset:0;background:var(--pt-bg);pointer-events:none;opacity:.92}
-.pt-sound-choice-wrap .pt-brand{position:relative;z-index:2;text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none}
-.pt-sound-choice-wrap .pt-brand-name{font-family:var(--font-mono);font-size:20px;font-weight:700;letter-spacing:.12em;color:var(--pt-ink)}
-.pt-sound-choice-wrap .pt-brand-tag{font-family:var(--font-mono);font-size:12px;letter-spacing:.16em;color:var(--pt-ink-muted)}
-.pt-sound-choice-wrap .pt-btn-group{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:12px}
-.pt-sound-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 30px;border-radius:var(--radius-pill);border:1px solid var(--pt-border-top);background:var(--pt-circle-bg);color:var(--pt-ink);font-family:var(--font-mono);font-size:14px;font-weight:700;letter-spacing:.08em;cursor:pointer;transition:all .25s var(--ease-porteix);white-space:nowrap;min-width:210px}
-.pt-sound-btn:hover{border-color:var(--pt-crimson);box-shadow:0 10px 26px -8px var(--pt-crimson-glow);transform:translateY(-2px)}
+.pt-sound-choice-wrap{position:fixed;left:50%;bottom:40px;transform:translateX(-50%);z-index:210;display:flex;flex-direction:column;align-items:center;gap:10px;pointer-events:auto;text-align:center}
+.pt-sound-choice-wrap .pt-brand{font-family:var(--font-mono);font-size:13px;font-weight:700;letter-spacing:.12em;color:var(--pt-ink-muted);pointer-events:none}
+.pt-sound-choice-wrap .pt-btn-group{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.pt-sound-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 22px;border-radius:var(--radius-pill);border:1px solid var(--pt-border-top);background:var(--pt-circle-bg);color:var(--pt-ink);font-family:var(--font-mono);font-size:12px;font-weight:700;letter-spacing:.08em;cursor:pointer;transition:all .22s var(--ease-porteix);white-space:nowrap}
+.pt-sound-btn:hover{border-color:var(--pt-crimson);box-shadow:0 6px 16px -6px var(--pt-crimson-glow);transform:translateY(-1px)}
 .pt-sound-btn.is-with-sound{border-color:var(--pt-status-green);color:var(--pt-status-green);box-shadow:0 0 0 1px var(--pt-status-green)}
-.pt-sound-btn.is-with-sound:hover{background:var(--pt-status-green);color:#000;box-shadow:0 10px 28px -8px var(--pt-status-green)}
+.pt-sound-btn.is-with-sound:hover{background:var(--pt-status-green);color:#000;box-shadow:0 6px 16px -6px var(--pt-status-green)}
 .pt-sound-btn.is-without-sound{border-color:var(--pt-ink-muted);color:var(--pt-ink-muted)}
 .pt-sound-btn.is-without-sound:hover{border-color:var(--pt-ink);color:var(--pt-ink)}
 .pt-sound-btn:active{transform:translateY(0)}
-.pt-sound-choice-wrap.is-hidden{opacity:0;pointer-events:none;transition:opacity .35s var(--ease-porteix)}
+.pt-sound-choice-wrap.is-hidden{opacity:0;pointer-events:none;transform:translateX(-50%) translateY(10px);transition:opacity .35s var(--ease-porteix),transform .35s var(--ease-porteix)}
 </style>
 <div class="pt-sound-choice-wrap" id="ptSoundChoiceWrap">
-  <div class="pt-backdrop"></div>
-  <div class="pt-brand">
-    <div class="pt-brand-name">Atharva Urkude</div>
-    <div class="pt-brand-tag">UI/UX &amp; Systems Designer</div>
-  </div>
+  <div class="pt-brand">Atharva Urkude</div>
   <div class="pt-btn-group">
     <button class="pt-sound-btn is-with-sound" id="ptSoundEnterWith" aria-label="Enter with sound">Enter with sound</button>
     <button class="pt-sound-btn is-without-sound" id="ptSoundEnterWithout" aria-label="Enter without sound">Enter without sound</button>
